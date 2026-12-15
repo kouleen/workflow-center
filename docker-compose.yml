@@ -4,6 +4,8 @@ services:
     container_name: workflow-center
     environment:
       - ETCD_ENDPOINTS=${ETCD_ENDPOINTS}
+      - ETCD_USERNAME=${ETCD_USERNAME}
+      - ETCD_PASSWORD=${ETCD_PASSWORD}
       - ADDRESS=${ADDRESS}
       - REDIS_ADDR=${REDIS_ADDR}
       - REDIS_PASSWORD=${REDIS_PASSWORD}
