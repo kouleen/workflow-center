@@ -134,8 +134,7 @@ github.com/klauspost/compress v1.18.6 h1:2jupLlAwFm95+YDR+NwD2MEfFO9d4z4Prjl1XXD
 github.com/klauspost/compress v1.18.6/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
 github.com/klauspost/cpuid/v2 v2.2.10 h1:tBs3QSyvjDyFTq3uoc/9xFpCuOsJQFNPiAhYdw2skhE=
 github.com/klauspost/cpuid/v2 v2.2.10/go.mod h1:hqwkgyIinND0mEev00jJYCxPNVRVXFQeu1XKlok6oO0=
-github.com/kouleen/common v0.0.109 h1:E2cxKN6dWZxhMvLeePReBA2tjJUeBxYFL4dESndOZHQ=
-github.com/kouleen/common v0.0.109/go.mod h1:SuWgaEXCVkX/R2Wf6Zsvesl5IUOODDuqU9qJT6NG8FU=
+github.com/kouleen/common v0.0.110 h1:3HzjoLSSNuSV63KVC+F4w3ym4kKDGO9t+D8l/NKQjtU=
 github.com/kouleen/common v0.0.110/go.mod h1:SuWgaEXCVkX/R2Wf6Zsvesl5IUOODDuqU9qJT6NG8FU=
 github.com/kouleen/idl v0.0.89 h1:Gmw5tl5s1zd5tOzPD+IcGKHvUabZ6jJOdVP27XCm30w=
 github.com/kouleen/idl v0.0.89/go.mod h1:WFj1G7aYc6I1J+LgcHupKJfMjIn8GnV3oj8dU4oLtvc=
