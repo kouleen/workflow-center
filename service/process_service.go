@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"errors"
+	"time"
 
 	"github.com/bwmarrin/snowflake"
 	"github.com/kouleen/common/pkg/ctxutil"
@@ -37,6 +39,32 @@ func QueryProcess(ctx context.Context, req *workflow.WorkflowProcessRequest) (re
 }
 
 func CreateProcess(ctx context.Context, req *workflow.WorkflowProcessRequest) (resp *workflow.WorkflowProcessResponse, err error) {
+	// 增加分布式锁避免 mysql主从数据同步差异
+	lock := redis.NewLock("workflow:process:"+req.GetModule()+"_"+req.GetBusiness()+"_"+req.GetTradeNo(), 3*time.Second)
+	if err = lock.Lock(ctx, 10*time.Second); err != nil {
+		return nil, err
+	}
+	defer func() {
+		_, err = lock.Unlock(ctx)
+		if err != nil {
+			logutil.CtxError(ctx, "lock unlock err: %v", err)
+		}
+	}()
+	entityDBList, err := repository.QueryProcessList(ctx, &workflow.WorkflowProcessRequest{
+		Module:   req.GetModule(),
+		Business: req.GetBusiness(),
+		TradeNo:  req.GetTradeNo(),
+	})
+	if err != nil {
+		return nil, err
+	}
+	if len(entityDBList) > 0 {
+		for _, workflowProcess := range entityDBList {
+			if modle.PREPARE == *workflowProcess.Status {
+				return nil, errors.New("workflow process already exists")
+			}
+		}
+	}
 	node, err := snowflake.NewNode(1)
 	if err != nil {
 		return nil, err
